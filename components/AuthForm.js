@@ -11,18 +11,26 @@ export default function AuthForm({ mode }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [agree, setAgree] = useState(false)
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
 
   async function submit(e) {
     e.preventDefault()
     setMsg('')
+    if (signup && !agree)
+      return setMsg('Please confirm you are 18 or older and agree to the Terms and Privacy Policy.')
     setBusy(true)
     const result = signup
       ? await supabase.auth.signUp({
           email,
           password,
-          options: { data: { display_name: name.trim() } },
+          options: {
+            data: {
+              display_name: name.trim(),
+              accepted_terms_at: new Date().toISOString(),
+            },
+          },
         })
       : await supabase.auth.signInWithPassword({ email, password })
     setBusy(false)
@@ -45,6 +53,16 @@ export default function AuthForm({ mode }) {
         <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
         <label htmlFor="pw">{signup ? 'Password (At Least 6 Characters)' : 'Password'}</label>
         <input id="pw" type="password" minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} required />
+        {signup && (
+          <label className="check">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <span>
+              I am 18 or older and agree to the{' '}
+              <Link href="/terms" target="_blank">Terms Of Service</Link> and{' '}
+              <Link href="/privacy" target="_blank">Privacy Policy</Link>.
+            </span>
+          </label>
+        )}
         <button className="btn" disabled={busy} style={{ marginTop: 20 }}>
           {busy ? 'Please Wait...' : signup ? 'Create Account' : 'Sign In'}
         </button>

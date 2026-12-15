@@ -112,26 +112,131 @@ async function Leaderboards() {
 
 export default function Home() {
   return (
-    <main>
-      <div className="hero">
-        <h1>Original Art, Made by Hand and Bought with Crypto.</h1>
-        <p>
-          Every piece on Handgilt is declared human-made, with the artist’s
-          process on record. Artists list their work, set their price in ETH,
-          BTC or USDC, and the community decides what rises.
-        </p>
-      </div>
-      <section id="gallery">
-        <h2>Gallery</h2>
-        <Suspense fallback={<div className="empty">Loading the gallery...</div>}>
-          <Gallery />
-        </Suspense>
+    <main className="home">
+      <section className="inner hero">
+        <div>
+          <p className="eyebrow">Human-Made Art · Crypto Marketplace</p>
+          <h1>
+            Original Art.<br />
+            Made By Hand.<br />
+            <em>Bought With Crypto.</em>
+          </h1>
+          <p className="sub">
+            Every piece on Handgilt is declared human-made, with the artist’s
+            process on record. Artists set their own prices, and the community
+            decides what rises.
+          </p>
+          <div className="actions">
+            <a className="btn solid" href="#gallery">Browse The Gallery</a>
+            <Link className="btn" href="/sell">Start Selling</Link>
+          </div>
+        </div>
+        <div className="card-wrap" aria-hidden="true">
+          <div className="bizcard">
+            <span className="bc-name">HANDGILT</span>
+            <p className="bc-line">Original Art. Human-Made.</p>
+            <div className="bc-foot">
+              <span>Est. 2026</span>
+              <span>Built For Crypto</span>
+            </div>
+          </div>
+        </div>
       </section>
-      <section id="leaders">
-        <h2>Leaderboards</h2>
-        <Suspense fallback={<div className="empty">Loading the leaderboards...</div>}>
-          <Leaderboards />
-        </Suspense>
+
+      <div className="strip">
+        <div className="inner">
+          <span>Human-Made Only</span>
+          <span>Artist-Set Prices</span>
+          <span>Community-Rated</span>
+          <span>Built For Crypto</span>
+        </div>
+      </div>
+
+      <section id="about" className="band-bone">
+        <div className="inner">
+          <h2>Art Deserves Better Than A Feed.</h2>
+          <p className="lead">
+            Most places to sell art are built around algorithms that bury the
+            work. Handgilt is built around the artist. You decide what to make,
+            how to show it, and what it is worth. We provide the gallery, the
+            audience, and a reason to keep posting.
+          </p>
+          <div className="pillars">
+            <div className="pillar">
+              <span className="pn">01</span>
+              <h3>Human-Made Only</h3>
+              <p>Every piece carries the artist’s declaration and a note on how it was made. No AI-generated art.</p>
+            </div>
+            <div className="pillar">
+              <span className="pn">02</span>
+              <h3>Freedom To Create</h3>
+              <p>Paint, print, sculpt, draw, or build digitally. No trends to chase and no template to fit.</p>
+            </div>
+            <div className="pillar">
+              <span className="pn">03</span>
+              <h3>A Community That Rates</h3>
+              <p>Honest reviews help artists grow, and the best work rises on the leaderboards.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="inner">
+          <h2 className="section-title">How It Works</h2>
+          <div className="steps">
+            <div className="step">
+              <span className="num">1</span>
+              <h3>Join</h3>
+              <p>Create a free account and pick the name that goes on your art.</p>
+            </div>
+            <div className="step">
+              <span className="num">2</span>
+              <h3>List</h3>
+              <p>Add a photo, the medium and size, your price in crypto, and how you made it.</p>
+            </div>
+            <div className="step">
+              <span className="num">3</span>
+              <h3>Earn</h3>
+              <p>Members rate and review your work, so your reputation grows with every piece.</p>
+            </div>
+            <div className="step">
+              <span className="num">4</span>
+              <h3>Rise</h3>
+              <p>Climb the Most Sold and Highest Rated leaderboards to be seen first.</p>
+            </div>
+          </div>
+          <p className="note">
+            Handgilt is new. Artists can build their galleries and the
+            community can rate and review today. Buying with crypto is coming soon.
+          </p>
+        </div>
+      </section>
+
+      <section id="gallery" className="band-tight">
+        <div className="inner">
+          <h2 className="section-title">The Gallery</h2>
+          <Suspense fallback={<div className="empty">Loading the gallery...</div>}>
+            <Gallery />
+          </Suspense>
+        </div>
+      </section>
+
+      <section id="leaders" className="band-tight">
+        <div className="inner">
+          <h2 className="section-title">Leaderboards</h2>
+          <Suspense fallback={<div className="empty">Loading the leaderboards...</div>}>
+            <Leaderboards />
+          </Suspense>
+        </div>
+      </section>
+
+      <section className="cta">
+        <div className="inner">
+          <h2>Your Work Belongs On A Wall.</h2>
+          <p>Join the first artists on Handgilt and build a gallery that earns its reputation.</p>
+          <Link className="btn dark" href="/signup">Create Your Account</Link>
+        </div>
       </section>
     </main>
   )
