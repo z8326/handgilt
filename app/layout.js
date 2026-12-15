@@ -1,9 +1,14 @@
-import { Archivo, Manrope } from 'next/font/google'
+import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import Link from 'next/link'
 import AuthLinks from '@/components/AuthLinks'
 import './globals.css'
 
-const head = Archivo({ subsets: ['latin'], variable: '--font-head' })
+const head = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-head',
+})
 const body = Manrope({ subsets: ['latin'], variable: '--font-body' })
 
 export const metadata = {

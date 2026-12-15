@@ -137,8 +137,8 @@ async function Leaderboards() {
 export default function Home() {
   return (
     <main className="home">
-      <section className="inner hero">
-        <div>
+      <section className="hero4">
+        <div className="inner hero4-in">
           <p className="eyebrow">Human-Made Art · Online Gallery</p>
           <h1>
             Original Art.<br />
@@ -155,20 +155,10 @@ export default function Home() {
             <Link className="btn" href="/sell">Start Selling</Link>
           </div>
         </div>
-        <div className="card-wrap">
-          <div className="bizcard" aria-hidden="true">
-            <span className="bc-name">HANDGILT</span>
-            <p className="bc-line">Original Art. Human-Made.</p>
-            <div className="bc-foot">
-              <span>Est. 2026</span>
-              <span>Card Or Crypto</span>
-            </div>
-          </div>
-          <p className="card-caption">
-            <em>Aristotle With A Bust Of Homer</em>
-            <span>Rembrandt, 1653 · Public Domain · The Metropolitan Museum Of Art</span>
-          </p>
-        </div>
+        <p className="museum-label">
+          <em>Aristotle With A Bust Of Homer</em>
+          <span>Rembrandt, 1653 · Public Domain · The Metropolitan Museum Of Art</span>
+        </p>
       </section>
 
       <div className="strip">
