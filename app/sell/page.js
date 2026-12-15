@@ -12,8 +12,9 @@ export default function Sell() {
   const [title, setTitle] = useState('')
   const [artType, setArtType] = useState('Physical')
   const [medium, setMedium] = useState('')
+  const [saleType, setSaleType] = useState('buy_now')
   const [price, setPrice] = useState('')
-  const [currency, setCurrency] = useState('ETH')
+  const [days, setDays] = useState('7')
   const [process, setProcess] = useState('')
   const [human, setHuman] = useState(false)
   const [msg, setMsg] = useState('')
@@ -30,6 +31,7 @@ export default function Sell() {
     if (file.size > 5 * 1024 * 1024) return setMsg('That image is over 5 MB. Try a smaller file.')
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
       return setMsg('Please use a JPG, PNG or WebP image.')
+    if (!(Number(price) > 0)) return setMsg('Enter a price above zero.')
     if (process.trim().length < 15) return setMsg('Describe how you made it in a sentence or two.')
     if (!human) return setMsg('Confirm that the piece is human-made to list it.')
 
@@ -47,10 +49,14 @@ export default function Sell() {
       title: title.trim(),
       art_type: artType,
       medium: medium.trim() || null,
-      price: Number(price),
-      currency,
       process_note: process.trim(),
       image_url: pub.publicUrl,
+      price_usd: Number(price),
+      sale_type: saleType,
+      auction_ends_at:
+        saleType === 'auction'
+          ? new Date(Date.now() + Number(days) * 86400000).toISOString()
+          : null,
     })
     setBusy(false)
     if (error) return setMsg('Could not save: ' + error.message)
@@ -68,6 +74,8 @@ export default function Sell() {
         <Link className="btn" href="/signup">Sign Up</Link>
       </main>
     )
+
+  const auction = saleType === 'auction'
 
   return (
     <main className="form-page wide">
@@ -88,15 +96,29 @@ export default function Sell() {
         <label htmlFor="medium">Medium and Size</label>
         <input id="medium" placeholder="Oil on canvas, 50 × 70 cm" value={medium} onChange={(e) => setMedium(e.target.value)} />
 
-        <label htmlFor="price">Price</label>
-        <div className="row">
-          <input id="price" type="number" min="0" step="any" value={price} onChange={(e) => setPrice(e.target.value)} required />
-          <select value={currency} onChange={(e) => setCurrency(e.target.value)} aria-label="Currency">
-            <option>ETH</option>
-            <option>BTC</option>
-            <option>USDC</option>
-          </select>
-        </div>
+        <label htmlFor="sale">How Do You Want To Sell It?</label>
+        <select id="sale" value={saleType} onChange={(e) => setSaleType(e.target.value)}>
+          <option value="buy_now">Buy Now (Fixed Price)</option>
+          <option value="auction">Accept Bids (Auction)</option>
+        </select>
+
+        <label htmlFor="price">{auction ? 'Starting Bid (USD)' : 'Price (USD)'}</label>
+        <input id="price" type="number" min="0" step="any" value={price} onChange={(e) => setPrice(e.target.value)} required />
+        <p className="muted small">
+          Set your price in US dollars. Buyers will be able to pay by card or with crypto.
+        </p>
+
+        {auction && (
+          <>
+            <label htmlFor="days">Auction Length</label>
+            <select id="days" value={days} onChange={(e) => setDays(e.target.value)}>
+              <option value="3">3 days</option>
+              <option value="5">5 days</option>
+              <option value="7">7 days</option>
+              <option value="14">14 days</option>
+            </select>
+          </>
+        )}
 
         <label htmlFor="process">How Did You Make It?</label>
         <textarea id="process" rows={3} placeholder="Tools, materials, and how long it took" value={process} onChange={(e) => setProcess(e.target.value)} />

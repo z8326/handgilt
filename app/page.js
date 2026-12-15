@@ -4,12 +4,24 @@ import { connection } from 'next/server'
 import { supabase } from '@/lib/supabase'
 
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
+const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+function timeLeft(end) {
+  const ms = new Date(end) - Date.now()
+  if (ms <= 0) return 'Ended'
+  const d = Math.floor(ms / 86400000)
+  const h = Math.floor((ms % 86400000) / 3600000)
+  const m = Math.floor((ms % 3600000) / 60000)
+  return d > 0 ? `${d}d ${h}h left` : h > 0 ? `${h}h ${m}m left` : `${m}m left`
+}
 
 async function Gallery() {
   await connection()
   const { data, error } = await supabase
     .from('artworks')
-    .select('id, title, art_type, medium, price, currency, image_url, status, profiles(display_name), reviews(rating)')
+    .select(
+      'id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, profiles(display_name), reviews(rating), bids(amount_usd)'
+    )
     .order('created_at', { ascending: false })
 
   if (error) return <div className="empty">Something went wrong loading the gallery.</div>
@@ -21,6 +33,13 @@ async function Gallery() {
       {data.map((a) => {
         const n = a.reviews.length
         const avg = n ? a.reviews.reduce((s, r) => s + r.rating, 0) / n : 0
+        const auction = a.sale_type === 'auction'
+        const top = a.bids.length ? Math.max(...a.bids.map((b) => Number(b.amount_usd))) : null
+        const priceText = auction
+          ? usd(top ?? a.price_usd)
+          : a.price_usd != null
+            ? usd(a.price_usd)
+            : `${a.price} ${a.currency}`
         return (
           <Link className="piece" href={`/art/${a.id}`} key={a.id}>
             <div className="mat">
@@ -40,7 +59,12 @@ async function Gallery() {
                   <span className="stars">{stars(avg)}</span> {n} ·{' '}
                 </>
               )}
-              <span className="price">{a.price} {a.currency}</span>
+              <span className="price">{priceText}</span>
+              {auction ? (
+                <span> · {top ? 'Current Bid' : 'Starting Bid'} · {timeLeft(a.auction_ends_at)}</span>
+              ) : (
+                <span> · Buy Now</span>
+              )}
             </div>
           </Link>
         )
@@ -115,16 +139,16 @@ export default function Home() {
     <main className="home">
       <section className="inner hero">
         <div>
-          <p className="eyebrow">Human-Made Art · Crypto Marketplace</p>
+          <p className="eyebrow">Human-Made Art · Online Gallery</p>
           <h1>
             Original Art.<br />
             Made By Hand.<br />
-            <em>Bought With Crypto.</em>
+            <em>Paid Your Way.</em>
           </h1>
           <p className="sub">
             Every piece on Handgilt is declared human-made, with the artist’s
-            process on record. Artists set their own prices, and the community
-            decides what rises.
+            process on record. Artists set their prices in dollars, and buyers
+            pay by card or with crypto.
           </p>
           <div className="actions">
             <a className="btn solid" href="#gallery">Browse The Gallery</a>
@@ -137,7 +161,7 @@ export default function Home() {
             <p className="bc-line">Original Art. Human-Made.</p>
             <div className="bc-foot">
               <span>Est. 2026</span>
-              <span>Built For Crypto</span>
+              <span>Card Or Crypto</span>
             </div>
           </div>
         </div>
@@ -148,7 +172,7 @@ export default function Home() {
           <span>Human-Made Only</span>
           <span>Artist-Set Prices</span>
           <span>Community-Rated</span>
-          <span>Built For Crypto</span>
+          <span>Card Or Crypto</span>
         </div>
       </div>
 
@@ -193,7 +217,7 @@ export default function Home() {
             <div className="step">
               <span className="num">2</span>
               <h3>List</h3>
-              <p>Add a photo, the medium and size, your price in crypto, and how you made it.</p>
+              <p>Add a photo, set your price in dollars, and choose Buy Now or Accept Bids.</p>
             </div>
             <div className="step">
               <span className="num">3</span>
@@ -208,7 +232,8 @@ export default function Home() {
           </div>
           <p className="note">
             Handgilt is new. Artists can build their galleries and the
-            community can rate and review today. Buying with crypto is coming soon.
+            community can rate, review, and bid today. Checkout by card or
+            crypto is coming soon.
           </p>
         </div>
       </section>

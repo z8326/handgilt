@@ -169,3 +169,12 @@ main.home { max-width: none; padding: 0; }
 .foot-links a:hover { color: var(--gold-light); }
 
 .form-page .check a { color: var(--gold); text-decoration: underline; }
+
+.small { font-size: 13px; margin: 6px 0 0; }
+
+.bid-form { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+.bid-form h3 { font-size: 18px; text-transform: uppercase; }
+.bid-form .row { display: flex; gap: 10px; margin-top: 10px; }
+.bid-form input { flex: 1; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px 14px; font: inherit; }
+.bid-list { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.bid-list li { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding: 8px 0; }

@@ -3,8 +3,19 @@ import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import ReviewForm from '@/components/ReviewForm'
+import BidForm from '@/components/BidForm'
 
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
+const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
+
+function timeLeft(end) {
+  const ms = new Date(end) - Date.now()
+  if (ms <= 0) return 'Ended'
+  const d = Math.floor(ms / 86400000)
+  const h = Math.floor((ms % 86400000) / 3600000)
+  const m = Math.floor((ms % 3600000) / 60000)
+  return d > 0 ? `${d}d ${h}h left` : h > 0 ? `${h}h ${m}m left` : `${m}m left`
+}
 
 async function Detail({ params }) {
   const { id } = await params
@@ -12,7 +23,7 @@ async function Detail({ params }) {
   const { data: a } = await supabase
     .from('artworks')
     .select(
-      'id, artist_id, title, art_type, medium, price, currency, image_url, status, process_note, profiles(display_name), reviews(id, rating, body, created_at, profiles(display_name))'
+      'id, artist_id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, process_note, profiles(display_name), reviews(id, rating, body, created_at, profiles(display_name)), bids(id, amount_usd, created_at, profiles(display_name))'
     )
     .eq('id', id)
     .maybeSingle()
@@ -21,6 +32,17 @@ async function Detail({ params }) {
   const avg = a.reviews.length
     ? a.reviews.reduce((s, r) => s + r.rating, 0) / a.reviews.length
     : 0
+
+  const auction = a.sale_type === 'auction'
+  const bids = [...a.bids].sort((x, y) => Number(y.amount_usd) - Number(x.amount_usd))
+  const top = bids.length ? Number(bids[0].amount_usd) : null
+  const ended = auction && new Date(a.auction_ends_at) <= new Date()
+  const minBid = top ? top + 1 : Number(a.price_usd)
+  const priceText = auction
+    ? usd(top ?? a.price_usd)
+    : a.price_usd != null
+      ? usd(a.price_usd)
+      : `${a.price} ${a.currency}`
 
   return (
     <div className="detail">
@@ -36,17 +58,45 @@ async function Detail({ params }) {
         </p>
         <h3 className="small-head">How It Was Made</h3>
         <p>{a.process_note}</p>
+
         <p className="big-price">
-          {a.price} {a.currency}
+          {priceText}
           {a.status === 'sold' && <span className="sold">Sold</span>}
         </p>
+        {auction && (
+          <p className="muted">
+            {top ? 'Current Bid' : 'Starting Bid'} · {bids.length} {bids.length === 1 ? 'bid' : 'bids'} ·{' '}
+            {ended ? 'Auction ended' : timeLeft(a.auction_ends_at)}
+          </p>
+        )}
         <p>
           <span className="stars">{stars(avg)}</span>{' '}
           <span className="muted">
             {a.reviews.length ? `${avg.toFixed(1)} from ${a.reviews.length} ratings` : 'No ratings yet'}
           </span>
         </p>
-        <p className="muted">Checkout with crypto is coming soon.</p>
+
+        {auction ? (
+          <>
+            <BidForm artworkId={a.id} artistId={a.artist_id} minBid={minBid} endsAt={a.auction_ends_at} />
+            {bids.length > 0 && (
+              <>
+                <h3 className="small-head">Bid History</h3>
+                <ul className="bid-list">
+                  {bids.slice(0, 5).map((b) => (
+                    <li key={b.id}>
+                      <span>{b.profiles?.display_name}</span>
+                      <b>{usd(b.amount_usd)}</b>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </>
+        ) : (
+          <p className="muted">Checkout is coming soon.</p>
+        )}
+
         <ReviewForm artworkId={a.id} artistId={a.artist_id} />
         <div className="reviews">
           {a.reviews

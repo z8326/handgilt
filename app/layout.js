@@ -7,9 +7,9 @@ const head = Archivo({ subsets: ['latin'], variable: '--font-head' })
 const body = Manrope({ subsets: ['latin'], variable: '--font-body' })
 
 export const metadata = {
-  title: 'Handgilt – Original Human-Made Art, Bought With Crypto',
+  title: 'Handgilt – Sell Your Original Art, Paid Your Way',
   description:
-    'Original human-made art, physical and digital, sold for crypto. No AI art.',
+    'Sell original human-made art, physical and digital. Set your price in dollars and get paid by card or crypto. No AI art.',
 }
 
 export default function RootLayout({ children }) {
@@ -37,7 +37,7 @@ export default function RootLayout({ children }) {
           <div className="inner foot">
             <div>
               <span className="logo">HANDGILT</span>
-              <p>Original art. Human-made. Bought with crypto.</p>
+              <p>Original art. Human-made. Paid your way.</p>
             </div>
             <div className="foot-links">
               <Link href="/terms">Terms</Link>

@@ -1,9 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { Turnstile } from '@marsidev/react-turnstile'
 import { supabase } from '@/lib/supabase'
+
+const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
 export default function AuthForm({ mode }) {
   const router = useRouter()
@@ -12,29 +15,42 @@ export default function AuthForm({ mode }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [agree, setAgree] = useState(false)
+  const [token, setToken] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const widget = useRef(null)
 
   async function submit(e) {
     e.preventDefault()
     setMsg('')
     if (signup && !agree)
       return setMsg('Please confirm you are 18 or older and agree to the Terms and Privacy Policy.')
+    if (SITE_KEY && !token)
+      return setMsg('Please wait for the security check to finish, then try again.')
     setBusy(true)
     const result = signup
       ? await supabase.auth.signUp({
           email,
           password,
           options: {
+            captchaToken: token || undefined,
             data: {
               display_name: name.trim(),
               accepted_terms_at: new Date().toISOString(),
             },
           },
         })
-      : await supabase.auth.signInWithPassword({ email, password })
+      : await supabase.auth.signInWithPassword({
+          email,
+          password,
+          options: { captchaToken: token || undefined },
+        })
     setBusy(false)
-    if (result.error) return setMsg(result.error.message)
+    if (result.error) {
+      widget.current?.reset()
+      setToken('')
+      return setMsg(result.error.message)
+    }
     router.push('/')
     router.refresh()
   }
@@ -62,6 +78,17 @@ export default function AuthForm({ mode }) {
               <Link href="/privacy" target="_blank">Privacy Policy</Link>.
             </span>
           </label>
+        )}
+        {SITE_KEY && (
+          <div style={{ marginTop: 18 }}>
+            <Turnstile
+              ref={widget}
+              siteKey={SITE_KEY}
+              onSuccess={setToken}
+              onExpire={() => setToken('')}
+              options={{ theme: 'dark' }}
+            />
+          </div>
         )}
         <button className="btn" disabled={busy} style={{ marginTop: 20 }}>
           {busy ? 'Please Wait...' : signup ? 'Create Account' : 'Sign In'}

@@ -8,9 +8,8 @@ export default function Terms() {
 
       <h2>1. About Handgilt</h2>
       <p>
-        Handgilt (“we”, “us”) is an online gallery where artists list original,
-        human-made art and the community rates and reviews it. Handgilt is
-        operated by [Handgilt]. By using the site, you agree
+        Handgilt is an online gallery where artists list original,
+        human-made art and the community rates and reviews it. By using the site, you agree
         to these terms. If you do not agree, please do not use it.
       </p>
 
@@ -56,11 +55,13 @@ export default function Terms() {
         your own work. We may remove reviews that break these terms.
       </p>
 
-      <h2>8. Buying And Selling (Coming Soon)</h2>
+            <h2>8. Buying And Selling (Coming Soon)</h2>
       <p>
-        Purchases with crypto are not available yet. When they launch,
-        additional terms covering fees, payments, delivery, and refunds will
-        apply. Crypto payments may be final once confirmed.
+        Checkout is not available yet. When it launches, buyers will be able
+        to pay by card or with crypto, and additional terms covering fees,
+        payments, delivery, bids, and refunds will apply. Crypto payments may
+        be final once confirmed. Bids placed before checkout launches are not
+        payments and do not create an obligation to buy.
       </p>
 
       <h2>9. Reports And Removal</h2>
@@ -105,7 +106,7 @@ export default function Terms() {
       <h2>15. Contact And Governing Law</h2>
       <p>
         Questions: Handgilt@gmail.com. These terms are governed by the laws
-        of New Jersey.
+        of the state of New Jersey.
       </p>
     </main>
   )
