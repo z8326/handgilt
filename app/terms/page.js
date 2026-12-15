@@ -1,5 +1,7 @@
 export const metadata = { title: 'Terms Of Service – Handgilt' }
 
+const live = process.env.NEXT_PUBLIC_CHECKOUT_LIVE === 'true'
+
 export default function Terms() {
   return (
     <main className="legal">
@@ -55,15 +57,41 @@ export default function Terms() {
         your own work. We may remove reviews that break these terms.
       </p>
 
-      <h2>8. Buying And Selling (Coming Soon)</h2>
-      <p>
-        Checkout is not available yet. When it launches, buyers will be able
-        to pay by card or with crypto, and additional terms covering fees,
-        payments, and delivery will apply. All sales are final, subject to the
-        exceptions in our <a href="/refunds">Refund Policy</a>. Bids placed
-        before checkout launches are not payments and do not create an
-        obligation to buy.
-      </p>
+      <h2>8. Buying And Selling</h2>
+      {live ? (
+        <>
+          <p>
+            Buyers pay at checkout by card or with crypto. Prices are set by
+            artists and charged in US dollars. Payments are processed by
+            Stripe, and artists must finish Stripe’s payout setup to be paid.
+            Handgilt keeps a platform fee from each sale, currently 15% of the
+            sale price, and the rest goes to the artist.
+          </p>
+          <p>
+            To protect buyers, we hold the artist’s payout until delivery is
+            confirmed. Digital pieces are released right away. Physical pieces
+            are released when the buyer confirms they received the piece, or 7
+            days after the artist adds a tracking number, whichever comes first.
+            We may delay or withhold a payout if a sale is refunded, disputed,
+            or reported.
+          </p>
+          <p>
+            All sales are final, subject to the exceptions in our{' '}
+            <a href="/refunds">Refund Policy</a>. Auction bids are not payments
+            and do not create an obligation to buy until checkout for auctions
+            opens.
+          </p>
+        </>
+      ) : (
+        <p>
+          Checkout is not available yet. When it launches, buyers will be able
+          to pay by card or with crypto, and additional terms covering fees,
+          payments, and delivery will apply. All sales are final, subject to the
+          exceptions in our <a href="/refunds">Refund Policy</a>. Bids placed
+          before checkout launches are not payments and do not create an
+          obligation to buy.
+        </p>
+      )}
 
       <h2>9. Reports And Removal</h2>
       <p>

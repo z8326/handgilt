@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { connection } from 'next/server'
 import { supabase } from '@/lib/supabase'
 
+const live = process.env.NEXT_PUBLIC_CHECKOUT_LIVE === 'true'
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
 
@@ -15,18 +16,35 @@ function timeLeft(end) {
   return d > 0 ? `${d}d ${h}h left` : h > 0 ? `${h}h ${m}m left` : `${m}m left`
 }
 
-async function Gallery() {
+async function Gallery({ searchParams }) {
   await connection()
-  const { data, error } = await supabase
+  const sp = (await searchParams) || {}
+  const one = (v) => (Array.isArray(v) ? v[0] : v) || ''
+  const q = one(sp.q).replace(/[,()%*\\]/g, ' ').trim().slice(0, 60)
+  const type = ['Physical', 'Digital'].includes(one(sp.type)) ? one(sp.type) : ''
+  const sale = ['buy_now', 'auction'].includes(one(sp.sale)) ? one(sp.sale) : ''
+  const filtering = Boolean(q || type || sale)
+
+  let query = supabase
     .from('artworks')
     .select(
       'id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, profiles(display_name), reviews(rating), bids(amount_usd)'
     )
     .order('created_at', { ascending: false })
+  if (q) query = query.or(`title.ilike.%${q}%,medium.ilike.%${q}%`)
+  if (type) query = query.eq('art_type', type)
+  if (sale) query = query.eq('sale_type', sale)
+  const { data, error } = await query
 
   if (error) return <div className="empty">Something went wrong loading the gallery.</div>
   if (!data.length)
-    return <div className="empty">No art has been listed yet. The first pieces will appear here.</div>
+    return (
+      <div className="empty">
+        {filtering
+          ? 'No pieces match your search. Try different words or clear the filters.'
+          : 'No art has been listed yet. The first pieces will appear here.'}
+      </div>
+    )
 
   return (
     <div className="masonry">
@@ -134,7 +152,7 @@ async function Leaderboards() {
   )
 }
 
-export default function Home() {
+export default function Home({ searchParams }) {
   return (
     <main className="home">
       <section className="hero4">
@@ -225,9 +243,9 @@ export default function Home() {
             </div>
           </div>
           <p className="note">
-            Handgilt is new. Artists can build their galleries and the
-            community can rate, review, and bid today. Checkout by card or
-            crypto is coming soon.
+            {live
+              ? 'Handgilt is new. Artists can list work, and buyers can purchase fixed-price pieces by card or crypto. Auction checkout is coming soon.'
+              : 'Handgilt is new. Artists can build their galleries and the community can rate, review, and bid today. Checkout by card or crypto is coming soon.'}
           </p>
         </div>
       </section>
@@ -235,8 +253,23 @@ export default function Home() {
       <section id="gallery" className="band-tight">
         <div className="inner">
           <h2 className="section-title">The Gallery</h2>
+          <form className="filters" method="get" action="/#gallery">
+            <input name="q" type="search" placeholder="Search Title Or Medium" aria-label="Search the gallery" />
+            <select name="type" aria-label="Art type" defaultValue="">
+              <option value="">All Types</option>
+              <option value="Physical">Physical</option>
+              <option value="Digital">Digital</option>
+            </select>
+            <select name="sale" aria-label="Sale type" defaultValue="">
+              <option value="">Buy Now And Auctions</option>
+              <option value="buy_now">Buy Now</option>
+              <option value="auction">Auctions</option>
+            </select>
+            <button className="btn" type="submit">Search</button>
+            <Link className="btn" href="/#gallery">Clear</Link>
+          </form>
           <Suspense fallback={<div className="empty">Loading the gallery...</div>}>
-            <Gallery />
+            <Gallery searchParams={searchParams} />
           </Suspense>
         </div>
       </section>

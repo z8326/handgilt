@@ -1,10 +1,12 @@
 import { Suspense } from 'react'
+import Link from 'next/link'
 import { connection } from 'next/server'
 import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import ReviewForm from '@/components/ReviewForm'
 import BidForm from '@/components/BidForm'
 import BuyButton from '@/components/BuyButton'
+import ReportButton from '@/components/ReportButton'
 
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
@@ -53,7 +55,10 @@ async function Detail({ params }) {
       <div>
         <h1>{a.title}</h1>
         <p className="muted">
-          {a.profiles?.display_name} · {a.art_type}
+          <Link href={`/artist/${a.artist_id}`} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
+            {a.profiles?.display_name}
+          </Link>{' '}
+          · {a.art_type}
           <br />
           {a.medium}
         </p>
@@ -101,6 +106,9 @@ async function Detail({ params }) {
         )}
 
         <ReviewForm artworkId={a.id} artistId={a.artist_id} />
+        <div style={{ marginTop: 28 }}>
+          <ReportButton artworkId={a.id} artistId={a.artist_id} />
+        </div>
         <div className="reviews">
           {a.reviews
             .filter((r) => r.body)

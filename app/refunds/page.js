@@ -48,7 +48,15 @@ export default function Refunds() {
         issuer. We can usually resolve problems faster directly.
       </p>
 
-      <h2>7. Contact</h2>
+      <h2>7. Delivery Confirmation</h2>
+      <p>
+        We hold the artist’s payout until delivery is confirmed. For physical
+        pieces, please click “I Received It” on your Purchases page when your
+        piece arrives. If a problem comes up before the payout is released, we
+        can usually fix it faster, so report it as soon as you notice.
+      </p>
+
+      <h2>8. Contact</h2>
       <p>Email Handgilt@gmail.com with your order details.</p>
     </main>
   )

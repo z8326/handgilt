@@ -137,7 +137,7 @@ main.home { max-width: none; padding: 0; }
 .form-page label { display: block; margin: 16px 0 6px; color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; }
 .form-page input, .form-page select, .form-page textarea { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px 14px; font: inherit; }
 .form-page input:focus, .form-page select:focus, .form-page textarea:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
-.form-page .msg { color: var(--gold-light); font-size: 14px; }
+.form-page .msg { color: #fff; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); border-left-width: 4px; padding: 12px 14px; margin-top: 18px; font-size: 15px; }
 .form-page .switch { color: var(--muted); font-size: 14px; margin-top: 26px; }
 .form-page .switch a { color: var(--gold); text-decoration: underline; }
 .form-page .row { display: flex; gap: 10px; }
@@ -202,3 +202,12 @@ main.home { max-width: none; padding: 0; }
   .head nav { order: 3; width: 100%; flex-wrap: wrap; gap: 14px 20px; }
 }
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } .lbrow { grid-template-columns: 44px 1fr auto; } }
+
+/* Gallery search */
+.filters { display: flex; gap: 10px; flex-wrap: wrap; margin: -20px 0 44px; }
+.filters input, .filters select { background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px 14px; font: inherit; font-size: 14px; }
+.filters input { flex: 1; min-width: 220px; }
+.filters input:focus, .filters select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
+.report select { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px 14px; font: inherit; margin-top: 10px; }
+.report textarea { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px; font: inherit; margin: 10px 0 14px; }
+.report .msg { color: #fff; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); border-left-width: 4px; padding: 10px 12px; margin-top: 14px; }

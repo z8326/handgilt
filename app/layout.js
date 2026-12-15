@@ -11,10 +11,23 @@ const head = Cormorant_Garamond({
 })
 const body = Manrope({ subsets: ['latin'], variable: '--font-body' })
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://handgilt.vercel.app'
+const title = 'Handgilt – Sell Your Original Art, Paid Your Way'
+const description =
+  'Sell original human-made art, physical and digital. Set your price in dollars and get paid by card or crypto. No AI art.'
+
 export const metadata = {
-  title: 'Handgilt – Sell Your Original Art, Paid Your Way',
-  description:
-    'Sell original human-made art, physical and digital. Set your price in dollars and get paid by card or crypto. No AI art.',
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: 'Handgilt',
+    type: 'website',
+    images: [{ url: '/hero.jpg', alt: 'Aristotle With A Bust Of Homer, Rembrandt, 1653' }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: ['/hero.jpg'] },
 }
 
 export default function RootLayout({ children }) {
