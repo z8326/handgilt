@@ -42,7 +42,7 @@ export default function ReviewForm({ artworkId, artistId }) {
 
   if (user === undefined) return null
   if (user === null)
-    return <Link className="btn" href="/account">Sign In To Review</Link>
+    return <Link className="btn" href="/signin">Sign In To Review</Link>
   if (user.id === artistId)
     return <p className="muted">You cannot review your own work.</p>
 

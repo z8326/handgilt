@@ -64,7 +64,8 @@ export default function Sell() {
       <main className="form-page">
         <h1>Sell Your Art</h1>
         <p>You need an account to list a piece.</p>
-        <Link className="btn" href="/account">Sign In or Create An Account</Link>
+        <Link className="btn" href="/signin">Sign In</Link>{' '}
+        <Link className="btn" href="/signup">Sign Up</Link>
       </main>
     )
 

@@ -34,7 +34,13 @@ export default function AuthLinks() {
     window.location.href = '/'
   }
 
-  if (!user) return <Link href="/account">Sign In</Link>
+  if (!user)
+    return (
+      <>
+        <Link href="/signin">Sign In</Link>
+        <Link className="btn" href="/signup">Sign Up</Link>
+      </>
+    )
 
   return (
     <>
