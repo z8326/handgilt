@@ -1,5 +1,6 @@
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import Link from 'next/link'
+import Script from 'next/script'
 import AuthLinks from '@/components/AuthLinks'
 import Snow from '@/components/Snow'
 import './globals.css'
@@ -68,6 +69,15 @@ export default function RootLayout({ children }) {
             <p>© 2026 Handgilt. All rights reserved.</p>
           </div>
         </footer>
+        {/* Cloudflare Web Analytics: free visit counts. Only on the live site,
+            so local testing doesn't count as visits. The token is public. */}
+        {process.env.VERCEL_ENV === 'production' && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "c18a0bdbac754852866d8881b365ad16"}'
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   )
