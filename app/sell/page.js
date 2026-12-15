@@ -69,6 +69,7 @@ export default function Sell() {
     return (
       <main className="form-page">
         <h1>Sell Your Art</h1>
+        <p className="fee-line">You keep 85% of every sale. Handgilt’s fee is a flat 15%, with no monthly plan and no listing fees.</p>
         <p>You need an account to list a piece.</p>
         <Link className="btn" href="/signin">Sign In</Link>{' '}
         <Link className="btn" href="/signup">Sign Up</Link>
@@ -80,6 +81,7 @@ export default function Sell() {
   return (
     <main className="form-page wide">
       <h1>List A Piece</h1>
+      <p className="fee-line">You keep 85% of every sale. Handgilt’s fee is a flat 15%, with no monthly plan and no listing fees.</p>
       <form onSubmit={submit}>
         <label htmlFor="file">Image (JPG, PNG or WebP, Up To 5 MB)</label>
         <input id="file" type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setFile(e.target.files[0] || null)} />

@@ -1,6 +1,7 @@
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
 import Link from 'next/link'
 import AuthLinks from '@/components/AuthLinks'
+import Snow from '@/components/Snow'
 import './globals.css'
 
 const head = Cormorant_Garamond({
@@ -34,6 +35,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${head.variable} ${body.variable}`}>
+        <Snow />
         <header className="site-header">
           <div className="inner head">
             <Link href="/" className="logo">HANDGILT</Link>

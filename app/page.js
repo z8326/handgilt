@@ -2,6 +2,8 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { connection } from 'next/server'
 import { supabase } from '@/lib/supabase'
+import HeroHat from '@/components/HeroHat'
+import { PLATFORM_FEE_PERCENT } from '@/lib/stripe'
 
 const live = process.env.NEXT_PUBLIC_CHECKOUT_LIVE === 'true'
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
@@ -176,6 +178,7 @@ export default function Home({ searchParams }) {
             <Link className="btn" href="/sell">Start Selling</Link>
           </div>
         </div>
+        <HeroHat />
         <p className="museum-label">
           <em>Aristotle With A Bust Of Homer</em>
           <span>Rembrandt, 1653 · Public Domain · The Metropolitan Museum Of Art</span>
@@ -185,7 +188,7 @@ export default function Home({ searchParams }) {
       <div className="strip">
         <div className="inner">
           <span>Human-Made Only</span>
-          <span>Artist-Set Prices</span>
+          <span>Artists Keep {100 - PLATFORM_FEE_PERCENT}%</span>
           <span>Community-Rated</span>
           <span>Card Or Crypto</span>
         </div>
@@ -220,6 +223,20 @@ export default function Home({ searchParams }) {
         </div>
       </section>
 
+      <section className="band fee-band">
+        <div className="inner fee-in">
+          <p className="fee-big">{100 - PLATFORM_FEE_PERCENT}<span>%</span></p>
+          <div>
+            <h2>Of Every Sale Goes To The Artist.</h2>
+            <p>
+              Handgilt takes a flat {PLATFORM_FEE_PERCENT}% fee, and that is it. No monthly plan and no
+              listing fees. Many online galleries keep 40% or more of each sale.
+            </p>
+            <Link className="btn" href="/sell">Start Selling</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="band">
         <div className="inner">
           <h2 className="section-title">How It Works</h2>
@@ -247,7 +264,7 @@ export default function Home({ searchParams }) {
           </div>
           <p className="note">
             {live
-              ? 'Handgilt is new. Artists can list work, and buyers can purchase fixed-price pieces by card or crypto. Auction checkout is coming soon.'
+              ? 'Handgilt is new. Artists can list work, and buyers can purchase pieces, win auctions, or make offers, paying by card or crypto.'
               : 'Handgilt is new. Artists can build their galleries and the community can rate, review, and bid today. Checkout by card or crypto is coming soon.'}
           </p>
         </div>

@@ -1,23 +1,61 @@
 import { stripe } from '@/lib/stripe'
 import { supabaseAdmin, getUserFromRequest } from '@/lib/supabase-admin'
+import { auctionPayer } from '@/lib/auction'
+import { offerStillPayable } from '@/lib/offers'
 
-// Starts a Buy Now checkout for one artwork. Returns a Stripe Checkout URL.
+// Starts a checkout for one artwork: Buy Now, or paying for a won auction.
+// Returns a Stripe Checkout URL.
 export async function POST(request) {
   const user = await getUserFromRequest(request)
   if (!user) return Response.json({ error: 'Please sign in to buy.' }, { status: 401 })
 
   try {
-    const { artworkId } = await request.json()
+    const { artworkId, offerId } = await request.json()
 
     const { data: art } = await supabaseAdmin
       .from('artworks')
-      .select('id, artist_id, title, image_url, price_usd, sale_type, status, art_type')
+      .select('id, artist_id, title, image_url, price_usd, sale_type, status, art_type, auction_ends_at')
       .eq('id', artworkId)
       .maybeSingle()
 
     if (!art) return Response.json({ error: 'That piece was not found.' }, { status: 404 })
-    if (art.sale_type !== 'buy_now')
-      return Response.json({ error: 'This piece is sold by auction.' }, { status: 400 })
+
+    // Buy Now uses the listed price. An auction uses the eligible bidder's top bid.
+    let priceUsd = Number(art.price_usd)
+    if (art.sale_type === 'auction') {
+      const { data: bids } = await supabaseAdmin
+        .from('bids')
+        .select('bidder_id, amount_usd')
+        .eq('artwork_id', art.id)
+      const payer = auctionPayer(bids, art.auction_ends_at)
+      if (!payer || payer.bidderId !== user.id)
+        return Response.json(
+          { error: 'Only the winning bidder can pay for this auction right now.' },
+          { status: 403 }
+        )
+      priceUsd = payer.amount
+    } else if (art.sale_type !== 'buy_now') {
+      return Response.json({ error: 'This piece is not for sale.' }, { status: 400 })
+    } else if (offerId) {
+      // Paying an accepted offer: the price is the offer amount.
+      const { data: offer } = await supabaseAdmin
+        .from('offers')
+        .select('id, artwork_id, buyer_id, amount_usd, status, responded_at')
+        .eq('id', offerId)
+        .maybeSingle()
+      if (
+        !offer ||
+        offer.buyer_id !== user.id ||
+        String(offer.artwork_id) !== String(art.id) ||
+        !offerStillPayable(offer)
+      )
+        return Response.json(
+          { error: 'That offer is not available to pay. It may have expired.' },
+          { status: 403 }
+        )
+      priceUsd = Number(offer.amount_usd)
+    }
+
     if (art.status !== 'available')
       return Response.json({ error: 'This piece is no longer available.' }, { status: 400 })
     if (art.artist_id === user.id)
@@ -34,7 +72,9 @@ export async function POST(request) {
         { status: 400 }
       )
 
-    const cents = Math.round(Number(art.price_usd) * 100)
+    const cents = Math.round(priceUsd * 100)
+    if (!(cents >= 50))
+      return Response.json({ error: 'The price is too low to pay by card.' }, { status: 400 })
     const origin = request.nextUrl.origin
 
     const session = await stripe.checkout.sessions.create({

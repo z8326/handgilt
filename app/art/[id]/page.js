@@ -8,6 +8,9 @@ import BidForm from '@/components/BidForm'
 import BuyButton from '@/components/BuyButton'
 import ReportButton from '@/components/ReportButton'
 import ProofForm from '@/components/ProofForm'
+import AuctionPay from '@/components/AuctionPay'
+import OfferBox from '@/components/OfferBox'
+import { auctionPayer } from '@/lib/auction'
 
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
@@ -27,7 +30,7 @@ async function Detail({ params }) {
   const { data: a } = await supabase
     .from('artworks')
     .select(
-      'id, artist_id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, process_note, proofs(status, image_urls, note), profiles(display_name), reviews(id, rating, body, created_at, profiles(display_name)), bids(id, amount_usd, created_at, profiles(display_name))'
+      'id, artist_id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, process_note, proofs(status, image_urls, note), profiles(display_name), reviews(id, rating, body, created_at, profiles(display_name)), bids(id, bidder_id, amount_usd, created_at, profiles(display_name))'
     )
     .eq('id', id)
     .maybeSingle()
@@ -43,6 +46,7 @@ async function Detail({ params }) {
   const top = bids.length ? Number(bids[0].amount_usd) : null
   const ended = auction && new Date(a.auction_ends_at) <= new Date()
   const minBid = top ? top + 1 : Number(a.price_usd)
+  const payer = ended ? auctionPayer(a.bids, a.auction_ends_at) : null
   const priceText = auction
     ? usd(top ?? a.price_usd)
     : a.price_usd != null
@@ -101,7 +105,16 @@ async function Detail({ params }) {
 
         {auction ? (
           <>
-            <BidForm artworkId={a.id} artistId={a.artist_id} minBid={minBid} endsAt={a.auction_ends_at} />
+            {ended ? (
+              a.status === 'available' && (
+                <AuctionPay
+                  artworkId={a.id}
+                  payer={payer && { bidderId: payer.bidderId, amount: payer.amount, rank: payer.rank, deadline: payer.deadline }}
+                />
+              )
+            ) : (
+              <BidForm artworkId={a.id} artistId={a.artist_id} minBid={minBid} endsAt={a.auction_ends_at} />
+            )}
             {bids.length > 0 && (
               <>
                 <h3 className="small-head">Bid History</h3>
@@ -118,7 +131,10 @@ async function Detail({ params }) {
           </>
         ) : (
           a.status === 'available' && a.price_usd != null && (
-            <BuyButton artworkId={a.id} price={usd(a.price_usd)} />
+            <>
+              <BuyButton artworkId={a.id} price={usd(a.price_usd)} />
+              <OfferBox artworkId={a.id} artistId={a.artist_id} price={Number(a.price_usd)} />
+            </>
           )
         )}
 

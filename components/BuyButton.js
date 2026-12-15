@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 
-export default function BuyButton({ artworkId, price }) {
+export default function BuyButton({ artworkId, price, label = 'Buy Now', offerId }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -24,7 +24,7 @@ export default function BuyButton({ artworkId, price }) {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${data.session.access_token}`,
         },
-        body: JSON.stringify({ artworkId }),
+        body: JSON.stringify({ artworkId, offerId }),
       })
       const d = await res.json()
       if (!res.ok || !d.url) throw new Error(d.error || 'Something went wrong.')
@@ -38,7 +38,7 @@ export default function BuyButton({ artworkId, price }) {
   return (
     <div>
       <button className="btn" onClick={buy} disabled={busy}>
-        {busy ? 'Opening Checkout…' : `Buy Now · ${price}`}
+        {busy ? 'Opening Checkout…' : `${label} · ${price}`}
       </button>
       <p className="muted small">Pay by card. All sales are final — see our <Link href="/refunds">Refund Policy</Link>.</p>
       {error === 'signin' && (

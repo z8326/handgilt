@@ -223,3 +223,29 @@ h1 + p > .proof-badge, .detail p > .proof-badge:first-child { margin-left: 0; }
 .proof-box textarea { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px; font: inherit; margin: 12px 0 14px; }
 .proof-box input[type='file'] { margin-top: 8px; color: var(--muted); }
 .proof-box .msg { color: #fff; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); border-left-width: 4px; padding: 10px 12px; margin-top: 14px; }
+
+/* Monthly theme effects (see lib/themes.js) */
+.snow { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
+.hero-hat { position: absolute; z-index: 1; pointer-events: none; transform: translate(-44%, -86%) rotate(-10deg); transform-origin: 44% 86%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55)); }
+.hero-hat svg { display: block; width: 100%; height: auto; }
+
+/* 85% fee band */
+.fee-band { border-bottom: 1px solid rgba(138, 109, 28, 0.55); }
+.fee-in { display: grid; grid-template-columns: auto 1fr; gap: 56px; align-items: center; }
+.fee-in p.fee-big { font-family: var(--font-head), serif; font-size: clamp(120px, 16vw, 220px); line-height: 0.8; color: var(--gold); margin: 0; font-weight: 600; letter-spacing: -0.04em; }
+.fee-in p.fee-big span { font-size: 0.45em; vertical-align: top; margin-left: 4px; }
+.fee-in h2 { font-size: clamp(34px, 4.2vw, 56px); font-weight: 600; max-width: 16ch; margin: 0 0 16px; }
+.fee-in p { color: #cfc8b6; max-width: 52ch; font-size: 18px; margin: 0 0 26px; }
+.fee-line { border-left: 2px solid var(--gold); padding: 6px 0 6px 14px; color: var(--ivory); margin: 0 0 22px; }
+@media (max-width: 900px) { .fee-in { grid-template-columns: 1fr; gap: 20px; } }
+
+/* Offers */
+.offer-box { margin-top: 22px; border-top: 1px solid rgba(138, 109, 28, 0.55); padding-top: 18px; }
+.offer-box h3 { margin: 0 0 6px; }
+.offer-box textarea { width: 100%; min-height: 70px; margin-top: 8px; }
+.offer-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.offer-list li { border: 1px solid rgba(138, 109, 28, 0.45); padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.offer-list .who { color: var(--ivory); }
+.offer-list .msg-text { width: 100%; color: var(--muted); font-size: 14px; margin: 0; }
+.offer-status { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.offer-actions { display: flex; gap: 8px; }
