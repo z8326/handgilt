@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import ReviewForm from '@/components/ReviewForm'
 import BidForm from '@/components/BidForm'
+import BuyButton from '@/components/BuyButton'
 
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
@@ -94,7 +95,9 @@ async function Detail({ params }) {
             )}
           </>
         ) : (
-          <p className="muted">Checkout is coming soon.</p>
+          a.status === 'available' && a.price_usd != null && (
+            <BuyButton artworkId={a.id} price={usd(a.price_usd)} />
+          )
         )}
 
         <ReviewForm artworkId={a.id} artistId={a.artist_id} />

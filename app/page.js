@@ -155,8 +155,8 @@ export default function Home() {
             <Link className="btn" href="/sell">Start Selling</Link>
           </div>
         </div>
-        <div className="card-wrap" aria-hidden="true">
-          <div className="bizcard">
+        <div className="card-wrap">
+          <div className="bizcard" aria-hidden="true">
             <span className="bc-name">HANDGILT</span>
             <p className="bc-line">Original Art. Human-Made.</p>
             <div className="bc-foot">
@@ -164,6 +164,10 @@ export default function Home() {
               <span>Card Or Crypto</span>
             </div>
           </div>
+          <p className="card-caption">
+            <em>Aristotle With A Bust Of Homer</em>
+            <span>Rembrandt, 1653 · Public Domain · The Metropolitan Museum Of Art</span>
+          </p>
         </div>
       </section>
 

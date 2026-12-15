@@ -18,6 +18,7 @@ export default function AuthForm({ mode }) {
   const [token, setToken] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState(false)
   const widget = useRef(null)
 
   async function submit(e) {
@@ -34,6 +35,7 @@ export default function AuthForm({ mode }) {
           password,
           options: {
             captchaToken: token || undefined,
+            emailRedirectTo: `${window.location.origin}/`,
             data: {
               display_name: name.trim(),
               accepted_terms_at: new Date().toISOString(),
@@ -51,9 +53,26 @@ export default function AuthForm({ mode }) {
       setToken('')
       return setMsg(result.error.message)
     }
+    // With email confirmation on, there is no session until the link is clicked.
+    if (signup && !result.data?.session) {
+      setSent(true)
+      return
+    }
     router.push('/')
     router.refresh()
   }
+
+  if (sent)
+    return (
+      <main className="form-page">
+        <h1>Check Your Email</h1>
+        <p>
+          We sent a confirmation link to <b>{email}</b>. Click it to finish creating your
+          account, then <Link href="/signin">sign in</Link>.
+        </p>
+        <p className="muted small">Nothing there? Check your spam folder.</p>
+      </main>
+    )
 
   return (
     <main className="form-page">

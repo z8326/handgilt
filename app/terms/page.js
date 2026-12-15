@@ -55,13 +55,14 @@ export default function Terms() {
         your own work. We may remove reviews that break these terms.
       </p>
 
-            <h2>8. Buying And Selling (Coming Soon)</h2>
+      <h2>8. Buying And Selling (Coming Soon)</h2>
       <p>
         Checkout is not available yet. When it launches, buyers will be able
         to pay by card or with crypto, and additional terms covering fees,
-        payments, delivery, bids, and refunds will apply. Crypto payments may
-        be final once confirmed. Bids placed before checkout launches are not
-        payments and do not create an obligation to buy.
+        payments, and delivery will apply. All sales are final, subject to the
+        exceptions in our <a href="/refunds">Refund Policy</a>. Bids placed
+        before checkout launches are not payments and do not create an
+        obligation to buy.
       </p>
 
       <h2>9. Reports And Removal</h2>

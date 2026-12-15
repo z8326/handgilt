@@ -25,6 +25,7 @@ export default function RootLayout({ children }) {
               <Link href="/#about">About</Link>
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
+              <Link href="/refunds">Refunds</Link>
             </nav>
             <span className="spacer" />
             <div className="auth">
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
             <div className="foot-links">
               <Link href="/terms">Terms</Link>
               <Link href="/privacy">Privacy</Link>
+              <Link href="/refunds">Refunds</Link>
             </div>
             <p>© 2026 Handgilt. All rights reserved.</p>
           </div>

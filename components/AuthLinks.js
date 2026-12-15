@@ -45,6 +45,8 @@ export default function AuthLinks() {
   return (
     <>
       <Link href="/sell">Sell Your Art</Link>
+      <Link href="/sales">My Sales</Link>
+      <Link href="/get-paid">Get Paid</Link>
       <span>{name}</span>
       <button className="linklike" onClick={signOut}>Sign Out</button>
     </>
