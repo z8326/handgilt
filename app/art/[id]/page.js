@@ -7,6 +7,7 @@ import ReviewForm from '@/components/ReviewForm'
 import BidForm from '@/components/BidForm'
 import BuyButton from '@/components/BuyButton'
 import ReportButton from '@/components/ReportButton'
+import ProofForm from '@/components/ProofForm'
 
 const stars = (n) => '★'.repeat(Math.round(n)) + '☆'.repeat(5 - Math.round(n))
 const usd = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 2 })
@@ -26,7 +27,7 @@ async function Detail({ params }) {
   const { data: a } = await supabase
     .from('artworks')
     .select(
-      'id, artist_id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, process_note, profiles(display_name), reviews(id, rating, body, created_at, profiles(display_name)), bids(id, amount_usd, created_at, profiles(display_name))'
+      'id, artist_id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, process_note, proofs(status, image_urls, note), profiles(display_name), reviews(id, rating, body, created_at, profiles(display_name)), bids(id, amount_usd, created_at, profiles(display_name))'
     )
     .eq('id', id)
     .maybeSingle()
@@ -36,6 +37,7 @@ async function Detail({ params }) {
     ? a.reviews.reduce((s, r) => s + r.rating, 0) / a.reviews.length
     : 0
 
+  const proof = [].concat(a.proofs || []).find((p) => p.status === 'approved')
   const auction = a.sale_type === 'auction'
   const bids = [...a.bids].sort((x, y) => Number(y.amount_usd) - Number(x.amount_usd))
   const top = bids.length ? Number(bids[0].amount_usd) : null
@@ -54,6 +56,7 @@ async function Detail({ params }) {
       </div>
       <div>
         <h1>{a.title}</h1>
+        {proof && <p><span className="proof-badge">Process Proof</span></p>}
         <p className="muted">
           <Link href={`/artist/${a.artist_id}`} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
             {a.profiles?.display_name}
@@ -64,6 +67,20 @@ async function Detail({ params }) {
         </p>
         <h3 className="small-head">How It Was Made</h3>
         <p>{a.process_note}</p>
+        {proof && (
+          <>
+            <h3 className="small-head">Process Proof</h3>
+            <div className="proof-gallery">
+              {proof.image_urls.map((u) => (
+                <a href={u} target="_blank" rel="noreferrer" key={u}>
+                  <img src={u} alt={`Work in progress for ${a.title}`} />
+                </a>
+              ))}
+            </div>
+            {proof.note && <p className="muted small">{proof.note}</p>}
+          </>
+        )}
+        <ProofForm artworkId={a.id} artistId={a.artist_id} />
 
         <p className="big-price">
           {priceText}

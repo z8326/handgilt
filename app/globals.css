@@ -211,3 +211,15 @@ main.home { max-width: none; padding: 0; }
 .report select { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px 14px; font: inherit; margin-top: 10px; }
 .report textarea { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px; font: inherit; margin: 10px 0 14px; }
 .report .msg { color: #fff; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); border-left-width: 4px; padding: 10px 12px; margin-top: 14px; }
+
+/* Process Proof */
+.proof-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--gold); color: var(--gold); font-family: var(--font-body), sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; padding: 2px 9px; margin-left: 10px; vertical-align: middle; line-height: 1.6; }
+.proof-badge::before { content: '\2713'; }
+h1 + p > .proof-badge, .detail p > .proof-badge:first-child { margin-left: 0; }
+.proof-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin: 12px 0 8px; }
+.proof-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--gold-dark); display: block; }
+.proof-box { border: 1px solid var(--gold-dark); padding: 20px; margin: 28px 0; }
+.proof-box h3 { font-size: 24px; margin-bottom: 8px; }
+.proof-box textarea { width: 100%; background: #0a0a0a; border: 1px solid var(--line); color: var(--ivory); padding: 12px; font: inherit; margin: 12px 0 14px; }
+.proof-box input[type='file'] { margin-top: 8px; color: var(--muted); }
+.proof-box .msg { color: #fff; background: rgba(212, 175, 55, 0.12); border: 1px solid var(--gold); border-left-width: 4px; padding: 10px 12px; margin-top: 14px; }

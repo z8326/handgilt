@@ -44,7 +44,7 @@ export default function Sell() {
       return setMsg('Upload failed: ' + up.error.message)
     }
     const { data: pub } = supabase.storage.from('artworks').getPublicUrl(path)
-    const { error } = await supabase.from('artworks').insert({
+    const { data: created, error } = await supabase.from('artworks').insert({
       artist_id: user.id,
       title: title.trim(),
       art_type: artType,
@@ -57,10 +57,10 @@ export default function Sell() {
         saleType === 'auction'
           ? new Date(Date.now() + Number(days) * 86400000).toISOString()
           : null,
-    })
+    }).select('id').single()
     setBusy(false)
     if (error) return setMsg('Could not save: ' + error.message)
-    router.push('/')
+    router.push(`/art/${created.id}`)
     router.refresh()
   }
 

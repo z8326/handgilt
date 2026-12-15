@@ -25,7 +25,7 @@ async function Artist({ params }) {
   const [{ data: art }, { data: stats }] = await Promise.all([
     supabase
       .from('artworks')
-      .select('id, title, medium, art_type, price_usd, sale_type, image_url, status, reviews(rating)')
+      .select('id, title, medium, art_type, price_usd, sale_type, image_url, status, reviews(rating), proofs(status)')
       .eq('artist_id', id)
       .order('created_at', { ascending: false }),
     supabase.from('artist_stats').select('*').eq('id', id).maybeSingle(),
@@ -59,6 +59,9 @@ async function Artist({ params }) {
                   <b>
                     {a.title}
                     {a.status === 'sold' && <span className="sold">Sold</span>}
+                    {[].concat(a.proofs || []).some((p) => p.status === 'approved') && (
+                      <span className="proof-badge">Process Proof</span>
+                    )}
                   </b>
                   {a.medium || a.art_type}
                   <br />

@@ -28,7 +28,7 @@ async function Gallery({ searchParams }) {
   let query = supabase
     .from('artworks')
     .select(
-      'id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, profiles(display_name), reviews(rating), bids(amount_usd)'
+      'id, title, art_type, medium, price, currency, price_usd, sale_type, auction_ends_at, image_url, status, profiles(display_name), reviews(rating), bids(amount_usd), proofs(status)'
     )
     .order('created_at', { ascending: false })
   if (q) query = query.or(`title.ilike.%${q}%,medium.ilike.%${q}%`)
@@ -67,6 +67,9 @@ async function Gallery({ searchParams }) {
               <b>
                 {a.title}
                 {a.status === 'sold' && <span className="sold">Sold</span>}
+                {[].concat(a.proofs || []).some((p) => p.status === 'approved') && (
+                  <span className="proof-badge">Process Proof</span>
+                )}
               </b>
               {a.profiles?.display_name}
               <br />
